@@ -1,0 +1,24 @@
+03 ART GALLERY
+
+已整合进个人作品集的 02 Selected Work 与 04 Contact 之间。
+整站入口：https://zelina-zhang-home.inwardpike.chatgpt.site/#gallery
+独立章节：https://zelina-zhang-home.inwardpike.chatgpt.site/gallery/
+
+首屏为 scrapbook/ 的互动拼贴：照片可拖动、放大，两个视频可播放/暂停、切换静音。
+向下滚动后进入 book/ 的影像书：点击翻页、拖动旋转。向上滚动返回首屏。
+本次提供的六张原图已经替换进首屏，包括两张街头照、两张石阶照和两组拍照条。其他装饰沿用原素材。
+
+整站接入：
+1. 将 gallery 文件夹放入网站根目录。
+2. 在 <head> 中添加 <link rel="stylesheet" href="gallery/gallery.css"> 和 <script src="gallery/gallery.js" defer></script>。
+3. 将 section-fragment.html 中的 <section id="gallery"> 插在 Selected Work 与 Contact 之间。
+4. 顶栏 Art Gallery 链接指向 #gallery。
+注意：整站顶栏已存在时，frame-bridge.js 会隐藏内层页面重复的顶栏。两段 iframe 与父页面需要在同一来源下部署。
+
+独立使用：直接打开 /gallery/。此页提供返回 ../#work 与 ../#contact 的导航。
+Sites 预览保留私有访问；如需公开个人网站，请将文件部署到自己的托管空间。
+
+滚动转场、视频控制、图片详情、书本交互均为真实网页交互；本次不改动 Canva 原设计。
+
+
+本版更新：拼贴首页统一 #eee8d2 淡米黄色。页面顺序为 Selected Work → 拼贴首页 → 影像书 → Monment Collection → Contact。Monment 已接入连续滚动，不再跳到另一页。向上滚动按相反顺序收起。背景和图片详情维持原交互。收藏图片及六张清晰原图使用兼容 PNG 副本，保留原图文件。
