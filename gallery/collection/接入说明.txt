@@ -1,0 +1,13 @@
+Monment Collection — Art Gallery 第二页
+
+本文件夹包含完整网页、18 张原图与房间背景，可直接部署到个人网站的 /collection/。
+直接访问：/collection/
+
+iframe 嵌入：
+<iframe src="/collection/" title="Monment Collection" style="width:100%;height:100svh;min-height:480px;border:0" loading="lazy"></iframe>
+
+功能：滚轮双向浏览、触屏拖动、黑白图片逐张交替、无限循环、点击查看详情、点击大图放大、左右方向键切换、Esc 关闭。
+顶部 Art Gallery 链接指向上一级目录，可修改 index.html 中的 href 为个人网站主页地址。
+图片文件和标题顺序在 data.js 内配置。图片保留原始截图，没有将图中的 Cancel/Post 等文字转为页面操作。
+
+Sites 预览保持私有访问；在个人网站公开展示时，请使用本文件夹自行部署。
