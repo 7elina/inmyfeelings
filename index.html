@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zelina Zhang’s portfolio, selected work and contact details.">
+  <title>Zelina Zhang — Portfolio</title>
+  <link rel="stylesheet" href="home.css?v=home-polish">
+  <link rel="stylesheet" href="work/work.css">
+  <link rel="stylesheet" href="contact/contact.css">
+  <link rel="stylesheet" href="gallery/gallery.css?v=gsap-seam">
+  <script>if ("scrollRestoration" in history) history.scrollRestoration = "manual";</script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/Draggable.min.js" defer></script>
+  <script src="vendor/InertiaPlugin.min.js" defer></script>
+  <script src="home-layout.js?v=home-polish" defer></script>
+  <script src="home-motion.js?v=home-polish" defer></script>
+  <script src="work/layout.js?v=original-collages" defer></script>
+  <script src="work/work.js?v=stack-collages" defer></script>
+  <script src="contact/layout.js" defer></script>
+  <script src="contact/contact.js" defer></script>
+  <script src="gallery/gallery.js?v=gsap-seam" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-paper" aria-hidden="true"></div>
+    <div class="masthead-layout">
+      <nav class="nav-left" aria-label="Portfolio">
+        <a href="#home" aria-current="page">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#work">SELECTED WORK</a>
+      </nav>
+      <h1 class="wordmark"><a href="#home"><img alt="Zelina Zhang" width="328" height="95"></a></h1>
+      <nav class="nav-right" aria-label="Gallery and contact">
+        <a href="#gallery">ART GALLERY</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="home-sequence" aria-label="Zelina’s portfolio home">
+      <span id="about" class="scroll-stop" aria-hidden="true"></span>
+      <div class="panorama">
+        <div class="artboard" aria-label="Scrapbook collage">
+          <div class="scene scene-before"></div>
+          <div class="scene scene-after" inert></div>
+        </div>
+      </div>
+    </section>
+    <section id="work" class="work-scene" aria-labelledby="work-title">
+      <h2 id="work-title" class="work-visually-hidden">Selected Work</h2>
+      <div class="work-stage" data-work-stage>
+        <div class="work-board" data-work-board>
+          <div class="work-stack" data-work-stack aria-label="Work folders"></div>
+          <div class="work-spread" id="work-spread" data-work-spread hidden></div>
+        </div>
+      </div>
+      <div class="work-toolbar" aria-label="Folder controls">
+        <div class="work-toolbar-inner">
+          <button type="button" data-work-close hidden>All folders</button>
+          <div class="work-pickers" data-work-pickers aria-label="Open a folder"></div>
+          <button type="button" data-work-read hidden>Read notes</button>
+          <p class="work-hint" data-work-hint>Slide the stack or select a tab</p>
+        </div>
+      </div>
+      <dialog class="work-reader" data-work-reader aria-labelledby="work-reader-title">
+        <div class="work-reader-inner">
+          <form method="dialog"><button type="submit" aria-label="Close notes">×</button></form>
+          <h2 id="work-reader-title"></h2>
+          <div data-work-reader-content></div>
+        </div>
+      </dialog>
+      <noscript><p class="no-script">Turn on JavaScript to open the Selected Work folders.</p></noscript>
+    </section>
+
+
+    <section id="gallery" class="gallery-sequence" data-gallery aria-label="03 Art Gallery">
+      <h2 class="gallery-visually-hidden">03 Art Gallery</h2>
+      <div class="gallery-pin">
+        <div class="gallery-panel gallery-collage" data-gallery-panel="0"><iframe src="gallery/scrapbook/?embed=1&revision=three-pages" title="Art Gallery 互动拼贴" allow="autoplay; fullscreen" loading="eager"></iframe></div>
+        <div class="gallery-panel gallery-book" data-gallery-panel="1" inert><iframe src="gallery/book/?embed=1&revision=three-pages" title="Art Gallery 互动影像书" allow="autoplay; fullscreen" loading="eager"></iframe></div>
+        <div class="gallery-panel gallery-moments" data-gallery-panel="2" inert><iframe src="gallery/collection/?embed=1&revision=three-pages" title="Monment Collection 互动收藏" allow="autoplay; fullscreen" loading="eager"></iframe></div>
+        <div class="gallery-chrome"><span class="gallery-label">03 / ART GALLERY</span><div class="gallery-pages"><button data-gallery-go="0" aria-pressed="true">Scrapbook</button><button data-gallery-go="1" aria-pressed="false">Frame Book</button><button data-gallery-go="2" aria-pressed="false">Monment Collection</button><button data-gallery-reset>还原拼贴</button></div><p class="gallery-scroll-label">向下滚动，翻开下一段收藏</p><div class="gallery-meter" aria-hidden="true"><span></span></div></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-scene" data-contact data-contact-embedded aria-label="Contact Zelina Zhang">
+      <span id="contact-open" class="contact-stop" aria-hidden="true"></span>
+      <div class="contact-stage">
+        <div class="contact-art" aria-hidden="true"></div>
+        <div class="contact-controls">
+          <button class="contact-toggle" type="button" data-toggle-letter aria-expanded="false">
+            <span data-toggle-label>Open envelope</span>
+          </button>
+        </div>
+        <noscript><p class="contact-no-script"><a href="mailto:ZHtong0812@163.com">Email Zelina Zhang</a></p></noscript>
+      </div>
+      <dialog class="contact-dialog" data-dialog="card" aria-label="Contact details">
+        <div class="contact-dialog-inner">
+          <form method="dialog"><button class="contact-close" aria-label="Close contact details" type="submit">×</button></form>
+          <h2>Contact Zelina Zhang</h2>
+          <dl>
+            <div><dt>Email</dt><dd><a href="mailto:ZHtong0812@163.com">ZHtong0812@163.com</a></dd></div>
+            <div><dt>RedNote</dt><dd><button type="button" class="contact-copy" data-copy="ZHtonggg0812">@ZHtonggg0812</button></dd></div>
+            <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/iiihae_tong/" target="_blank" rel="noopener noreferrer">@iiihae_tong</a></dd></div>
+          </dl>
+          <p class="contact-copy-status" role="status"></p>
+        </div>
+      </dialog>
+      <dialog class="contact-dialog contact-photo-dialog" data-dialog="photo" aria-label="Zelina's photo collage">
+        <figure class="contact-dialog-inner">
+          <form method="dialog"><button class="contact-close" aria-label="Close photo" type="submit">×</button></form>
+          <img src="contact/assets/portrait.jpg" alt="Zelina in white, framed by a garden and a blue fountain" width="1024" height="768" loading="lazy">
+        </figure>
+      </dialog>
+    </section>
+  </main>
+
+  <dialog class="photo-viewer" aria-labelledby="photo-label">
+    <figure>
+      <button class="close-viewer" type="button" aria-label="Close photo">×</button>
+      <img alt="">
+      <figcaption id="photo-label"></figcaption>
+    </figure>
+  </dialog>
+  <noscript><p class="no-script">Turn on JavaScript to explore the portfolio collage.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,154 @@
+:root {
+  color-scheme: light;
+  --ink: #191614;
+  --paper: #eee8d2;
+  --fit: 1;
+  --art-width: 1440px;
+  --art-height: 817px;
+  --masthead-width: 100%;
+  --scroll-distance: clamp(580px, 86svh, 1170px);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-anchor: none;
+}
+
+* { box-sizing: border-box; }
+body, h1, figure { margin: 0; }
+body { overflow-x: clip; }
+a { color: inherit; }
+button { color: inherit; font: inherit; }
+
+.home-sequence { position: relative; height: calc(100svh + var(--scroll-distance)); }
+.scroll-stop { position: absolute; top: var(--scroll-distance); inset-inline-start: 0; width: 1px; height: 1px; pointer-events: none; }
+.panorama {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: clip;
+  background: var(--paper) url("assets/paper-01.webp") center / 100% 100% no-repeat;
+}
+.artboard {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--art-width);
+  height: var(--art-height);
+  overflow: hidden;
+  isolation: isolate;
+  transform: scale(var(--fit)) translateX(-50%);
+  transform-origin: left top;
+}
+.scene { position: absolute; inset: 0; }
+.layer { position: absolute; transform-origin: center; pointer-events: none; }
+.layer-visual { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.picture-window { overflow: hidden; }
+img { display: block; }
+.picture-window img { position: absolute; max-width: none; pointer-events: none; user-select: none; }
+.copy-layer { display: block; white-space: nowrap; }
+.media-control {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  pointer-events: auto;
+  cursor: zoom-in;
+  transform-origin: center;
+  touch-action: manipulation;
+}
+.media-control:focus-visible { outline: 2px solid #5f394a; outline-offset: 3px; }
+
+.masthead {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 100%;
+  pointer-events: none;
+}
+.masthead-paper { position: absolute; inset: 0; background: var(--paper); opacity: 0; }
+.masthead-layout {
+  position: relative;
+  width: var(--masthead-width);
+  height: max(55px, calc(104px * var(--fit)));
+  margin: 0 auto;
+}
+.masthead nav {
+  position: absolute;
+  top: calc(36px * var(--fit));
+  display: flex;
+  align-items: center;
+  gap: calc(49px * var(--fit));
+  white-space: nowrap;
+}
+.nav-left { left: 4.72%; }
+.nav-right { right: 5.24%; }
+.masthead a { pointer-events: auto; text-decoration: none; }
+.masthead nav a {
+  font-size: max(10px, calc(14px * var(--fit)));
+  line-height: 1.45;
+  letter-spacing: -.035em;
+  font-weight: 700;
+}
+.masthead nav a:not([aria-disabled]):is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .38em; }
+.masthead nav a[aria-disabled] { cursor: default; pointer-events: none; }
+.wordmark {
+  position: absolute;
+  left: 50%;
+  top: calc(9px * var(--fit));
+  width: max(145px, calc(328px * var(--fit)));
+  transform: translateX(-50%);
+}
+.wordmark img { width: 100%; height: auto; }
+.wordmark a { display: block; }
+
+.photo-viewer {
+  position: fixed;
+  max-width: min(84vw, 680px);
+  max-height: 88svh;
+  padding: 0;
+  margin: auto;
+  color: #fff7eb;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.photo-viewer::backdrop { background: rgb(29 19 22 / 82%); }
+.photo-viewer figure { position: relative; width: max-content; max-width: 100%; }
+.photo-viewer img { max-width: min(78vw, 650px); max-height: 77svh; width: auto; height: auto; object-fit: contain; }
+.photo-viewer figcaption { padding-top: .65rem; text-align: center; font-size: .9rem; }
+.close-viewer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  transform: translate(45%, -45%);
+  background: #f5eadb;
+  color: #241a19;
+  cursor: pointer;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.close-viewer:focus-visible { outline: 2px solid #f5eadb; outline-offset: 4px; }
+body:has(.photo-viewer[open]) { overscroll-behavior: none; }
+.no-script { margin: 1rem; }
+
+@media (max-width: 700px) {
+  :root { --scroll-distance: clamp(480px, 75svh, 730px); }
+  .masthead-layout { width: 100%; height: 90px; }
+  .masthead nav { top: 64px; gap: clamp(.56rem, 2.4vw, 1.1rem); }
+  .nav-left { left: clamp(.6rem, 3.5vw, 1.5rem); }
+  .nav-right { right: clamp(.6rem, 3.5vw, 1.5rem); }
+  .masthead nav a { font-size: clamp(.56rem, 2.15vw, .75rem); padding-block: .35rem; }
+  .wordmark { top: 4px; width: clamp(155px, 44vw, 235px); }
+}
